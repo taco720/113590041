@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex Table with Spacing</title>
+  <style>
+    :root {
+      --outer-green: #0f6b67;   /* 標題/註腳深綠 */
+      --cell-green:  #9ac575;   /* 內容綠色 */
+      --cell-cream:  #fbf6da;   /* 乳白底，亦作間隔顏色 */
+      --border:      #2f3b3a;   /* 深色邊 */
+    }
+    html, body {
+      background: var(--cell-cream);
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .container {
+      background: var(--cell-cream); /* 讓 spacing 顏色一致 */
+      padding: 16px;
+      max-width: 820px;
+      margin: 24px auto;
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;          /* 必須 separate 才能使用 border-spacing */
+      border-spacing: 12px;               /* ← 調整這個數值就是「間隔距」 */
+      background: var(--cell-cream);      /* 間隙填充顏色 */
+      border: 4px solid var(--border);    /* 外框 */
+      border-radius: 8px;
+      padding: 12px;                      /* 內距也呈現同色 */
+      box-sizing: border-box;
+    }
+    th, td {
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #2a2a2a;
+      padding: 16px 0;
+      background: var(--cell-cream);      /* 預設乳白 */
+    }
+    /* 標題/註腳條 */
+    .bar {
+      background: var(--outer-green) !important;
+      color: #fff;
+      font-size: 18px;
+      padding: 18px 0;
+    }
+    /* 綠色格 */
+    .green {
+      background: var(--cell-green);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th colspan="6" class="bar">Table Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Row 1: 1-6 -->
+        <tr>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+          <td>4</td>
+          <td>5</td>
+          <td>6</td>
+        </tr>
+        <!-- Row 2: 7 (colspan=3), 8 (colspan=3) -->
+        <tr>
+          <td colspan="3" class="green">7</td>
+          <td colspan="3" class="green">8</td>
+        </tr>
+        <!-- Row 3/4: 9,11,13 rowspan=2 -->
+        <tr>
+          <td rowspan="2" class="green">9</td>
+          <td>10</td>
+          <td rowspan="2" class="green">11</td>
+          <td>12</td>
+          <td rowspan="2" class="green">13</td>
+          <td>14</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>16</td>
+          <td>17</td>
+        </tr>
+        <!-- Row 5: 18-23 -->
+        <tr>
+          <td>18</td>
+          <td>19</td>
+          <td>20</td>
+          <td>21</td>
+          <td>22</td>
+          <td>23</td>
+        </tr>
+        <!-- Row 6-8: 大 25 中間跨 4x3；左右 24/25/26/27/28/29 -->
+        <tr>
+          <td>24</td>
+          <td class="green" colspan="4" rowspan="3">25</td>
+          <td>25</td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td>27</td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td>29</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6" class="bar">Table footnote</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</body>
+</html>
